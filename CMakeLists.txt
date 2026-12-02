@@ -399,6 +399,7 @@ set(IPCTOOL_SRC
     src/ram.c
     src/ram.h
     src/report.c
+    src/x86_report.c
     src/report.h
     src/report_cmd.c
     src/sha1.c
@@ -488,6 +489,8 @@ if(NOT ONLY_LIBRARY)
   install(TARGETS ipcinfo RUNTIME DESTINATION /usr/bin/)
 
   add_executable(cYAML_test ${CYAML_TEST_SRC})
+  add_executable(x86_report_test src/x86_report_test.c src/x86_report.c
+                 src/cjson/cJSON.c src/cjson/cYAML.c)
 
   # Linking the real libipchw rather than recompiling reginfo.c is the point:
   # it proves the lookups are actually exported from the library, not just

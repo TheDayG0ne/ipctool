@@ -40,6 +40,7 @@
 #include "uboot.h"
 #include "version.h"
 #include "watchdog.h"
+#include "x86_report.h"
 
 #include "boards/buildroot.h"
 #include "boards/common.h"
@@ -187,6 +188,9 @@ static cJSON *detect_sensors_or_hwid() {
 }
 
 static cJSON *build_yaml() {
+#if defined(__i386__) || defined(__x86_64__)
+    return x86_report("");
+#endif
     if (!getchipname()) {
         explain_unknown_chip();
         return NULL;
